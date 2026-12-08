@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Discover events | Events Connect</title>
+  <meta name="description" content="Search and filter upcoming events in Kenya.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="https://unpkg.com/lucide@0.441.0/dist/umd/lucide.min.js" defer></script>
+  <script src="js/config.js" onerror="void 0"></script>
+  <script type="module" src="js/ui.js"></script>
+  <script type="module" src="js/discover.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main">
+      <a class="brand" href="index.html"><span class="brand__mark"><i data-lucide="calendar-heart" aria-hidden="true"></i></span>Events Connect</a>
+      <button class="nav__toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle menu"><i data-lucide="menu"></i></button>
+      <ul class="nav__menu" id="nav-menu">
+        <li><a href="discover.html">Discover</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li id="nav-auth"><a href="login.html">Log in</a></li>
+        <li><a class="btn btn--primary" href="create-event.html">Create event</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+<section class="page-head"><div class="container"><h1 style="font-size:var(--step-3,2.4rem)">Discover events</h1><p>Search by name, place, category and price. Only upcoming events are listed.</p></div></section>
+<div class="container">
+<form class="filters" id="filters" role="search">
+  <div class="field filters__q"><label for="f-q">Event name</label><input class="input" id="f-q" name="q" type="search" placeholder="Search events" autocomplete="off"></div>
+  <div class="field"><label for="f-location">Location</label><input class="input" id="f-location" name="location" type="text" placeholder="City or venue" autocomplete="off"></div>
+  <div class="field"><label for="f-category">Category</label><select class="input" id="f-category" name="category"><option value="">All categories</option><option value="music">Music &amp; concerts</option><option value="gospel">Gospel &amp; church</option><option value="conference">Conferences</option><option value="networking">Networking</option><option value="wedding">Weddings</option><option value="workshop">Workshops</option><option value="festival">Festivals</option><option value="sports">Sports</option><option value="campus">Campus</option><option value="community">Community</option><option value="other">Other</option></select></div>
+  <div class="field"><label for="f-date">Date</label><select class="input" id="f-date" name="date"><option value="">Any date</option><option value="today">Today</option><option value="week">Next 7 days</option><option value="month">Next month</option></select></div>
+  <div class="field"><label for="f-price">Price</label><select class="input" id="f-price" name="price"><option value="">Free and paid</option><option value="free">Free</option><option value="paid">Paid</option></select></div>
+  <div class="field"><label for="f-type">Format</label><select class="input" id="f-type" name="type"><option value="">In person and online</option><option value="physical">In person</option><option value="online">Online</option></select></div>
+  <div class="field"><label for="f-sort">Sort by</label><select class="input" id="f-sort" name="sort"><option value="upcoming">Soonest first</option><option value="newest">Newest listed</option></select></div>
+  <button class="btn btn--ghost" type="button" id="clear-filters">Clear filters</button>
+</form>
+<div class="results-bar"><p id="result-count" role="status" aria-live="polite"></p></div>
+<div class="event-grid" id="results" aria-live="polite"></div>
+<div class="more-wrap"><button class="btn btn--ghost" type="button" id="load-more" hidden>Load more events</button></div>
+</div><div style="height:var(--space-8)"></div></main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div><a class="brand" href="index.html" style="color:#fff"><span class="brand__mark"><i data-lucide="calendar-heart"></i></span>Events Connect</a><p style="margin-top:1rem">Connecting organizers and attendees, starting in Kenya.</p></div>
+        <div><h3>Explore</h3><ul><li><a href="discover.html">Discover events</a></li><li><a href="create-event.html">Create an event</a></li></ul></div>
+        <div><h3>Company</h3><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+        <div><h3>Account</h3><ul><li><a href="login.html">Log in</a></li><li><a href="signup.html">Sign up</a></li></ul></div>
+      </div>
+      <div class="footer__base">&copy; <span id="year">2026</span> Events Connect. All rights reserved.</div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your events | Events Connect</title>
+  <meta name="description" content="Manage your events and attendees.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/organizer.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="https://unpkg.com/lucide@0.441.0/dist/umd/lucide.min.js" defer></script>
+  <script src="js/config.js" onerror="void 0"></script>
+  <script type="module" src="js/ui.js"></script>
+  <script type="module" src="js/organizer-dashboard.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main">
+      <a class="brand" href="index.html"><span class="brand__mark"><i data-lucide="calendar-heart" aria-hidden="true"></i></span>Events Connect</a>
+      <button class="nav__toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle menu"><i data-lucide="menu"></i></button>
+      <ul class="nav__menu" id="nav-menu">
+        <li><a href="discover.html">Discover</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li id="nav-auth"><a href="login.html">Log in</a></li>
+        <li><a class="btn btn--primary" href="create-event.html">Create event</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main"><div class="container dash">
+<div id="gate" class="state" hidden><i data-lucide="megaphone" aria-hidden="true"></i><h2>Organizer tools</h2><p>Switch to an organizer account to create and manage events.</p><a class="btn btn--primary" href="dashboard.html#settings">Upgrade in account settings</a></div>
+<div id="org-wrap">
+ <div class="page-actions"><h1 style="font-size:var(--step-2)">Your events</h1><a class="btn btn--primary" href="create-event.html">Create an event</a></div>
+ <div class="stats"><div class="stat"><strong id="stat-events">0</strong>Total events</div><div class="stat"><strong id="stat-published">0</strong>Live upcoming events</div><div class="stat"><strong id="stat-regs">0</strong>Registrations</div><div class="stat"><strong id="stat-revenue">None yet</strong>Paid ticket sales</div></div>
+ <div id="event-list">Loading…</div>
+</div></div></main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div><a class="brand" href="index.html" style="color:#fff"><span class="brand__mark"><i data-lucide="calendar-heart"></i></span>Events Connect</a><p style="margin-top:1rem">Connecting organizers and attendees, starting in Kenya.</p></div>
+        <div><h3>Explore</h3><ul><li><a href="discover.html">Discover events</a></li><li><a href="create-event.html">Create an event</a></li></ul></div>
+        <div><h3>Company</h3><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+        <div><h3>Account</h3><ul><li><a href="login.html">Log in</a></li><li><a href="signup.html">Sign up</a></li></ul></div>
+      </div>
+      <div class="footer__base">&copy; <span id="year">2026</span> Events Connect. All rights reserved.</div>
+    </div>
+  </footer>
+</body>
+</html>

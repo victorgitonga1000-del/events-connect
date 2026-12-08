@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign up | Events Connect</title>
+  <meta name="description" content="Create an Events Connect account.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="https://unpkg.com/lucide@0.441.0/dist/umd/lucide.min.js" defer></script>
+  <script src="js/config.js" onerror="void 0"></script>
+  <script type="module" src="js/ui.js"></script>
+  <script type="module" src="js/auth-pages.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main">
+      <a class="brand" href="index.html"><span class="brand__mark"><i data-lucide="calendar-heart" aria-hidden="true"></i></span>Events Connect</a>
+      <button class="nav__toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle menu"><i data-lucide="menu"></i></button>
+      <ul class="nav__menu" id="nav-menu">
+        <li><a href="discover.html">Discover</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li id="nav-auth"><a href="login.html">Log in</a></li>
+        <li><a class="btn btn--primary" href="create-event.html">Create event</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main"><div class="auth"><aside class="auth__aside"><h2>Discover Events. Connect with People.</h2><p>One account to find events, register in a click and host your own.</p></aside><div class="auth__main"><div class="auth-card"><h1 style="font-size:var(--step-2)">Create your account</h1><p>Register for events, save the ones you like, or publish your own.</p><form class="auth-form" id="signup-form" novalidate><div class="field"><label for="full_name">Full name</label><input class="input" id="full_name" name="full_name" type="text" autocomplete="name" ><p class="field-error" data-error-for="full_name"></p></div><div class="field"><label for="email">Email</label><input class="input" id="email" name="email" type="email" autocomplete="email" ><p class="field-error" data-error-for="email"></p></div><div class="field"><label for="password">Password (8+ characters)</label><input class="input" id="password" name="password" type="password" autocomplete="new-password" ><p class="field-error" data-error-for="password"></p></div><div class="field"><label for="confirm">Confirm password</label><input class="input" id="confirm" name="confirm" type="password" autocomplete="new-password" ><p class="field-error" data-error-for="confirm"></p></div><fieldset class="choice"><legend>I want to</legend><label><input type="radio" name="role" value="attendee" checked>Attend events</label><label><input type="radio" name="role" value="organizer">Host events</label></fieldset><p class="form-status" role="alert" hidden></p><button class="btn btn--primary" type="submit">Create account</button></form><div class="auth-links"><span>Already registered?</span><a href="login.html">Log in</a></div></div></div></div></main>
+<footer class="site-footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div><a class="brand" href="index.html" style="color:#fff"><span class="brand__mark"><i data-lucide="calendar-heart"></i></span>Events Connect</a><p style="margin-top:1rem">Connecting organizers and attendees, starting in Kenya.</p></div>
+        <div><h3>Explore</h3><ul><li><a href="discover.html">Discover events</a></li><li><a href="create-event.html">Create an event</a></li></ul></div>
+        <div><h3>Company</h3><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+        <div><h3>Account</h3><ul><li><a href="login.html">Log in</a></li><li><a href="signup.html">Sign up</a></li></ul></div>
+      </div>
+      <div class="footer__base">&copy; <span id="year">2026</span> Events Connect. All rights reserved.</div>
+    </div>
+  </footer>
+</body>
+</html>

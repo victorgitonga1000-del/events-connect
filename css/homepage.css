@@ -1,0 +1,19 @@
+/* Homepage sections */
+.hero { background: var(--ink); color: #fff; padding-block: var(--space-8) calc(var(--space-8) + 2rem); position: relative; overflow: hidden; }
+.hero::before { content: ""; position: absolute; width: 640px; height: 640px; right: -180px; top: -240px; border-radius: 50%; background: radial-gradient(circle, rgba(91, 61, 245, 0.75), transparent 68%); }
+.hero .container { position: relative; }
+.hero h1 { max-width: 14ch; }
+.hero__lead { margin-top: var(--space-4); color: #c9cbe0; font-size: var(--step-1); max-width: 46ch; }
+.search-bar { margin-top: var(--space-6); display: grid; grid-template-columns: 1.4fr 1fr auto; gap: var(--space-2); background: #fff; padding: var(--space-2); border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); max-width: 820px; }
+.search-bar .input { border: 0; border-radius: var(--radius-md); color: var(--ink); }
+.search-bar .btn { border-radius: var(--radius-md); }
+.category-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: var(--space-3); }
+.category { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-4) var(--space-5); background: #fff; border: 1px solid var(--line); border-radius: var(--radius-md); text-decoration: none; font-weight: 600; transition: border-color var(--ease), color var(--ease); }
+.category:hover { border-color: var(--violet); color: var(--violet); }
+.category svg { color: var(--violet); flex: none; width: 20px; height: 20px; }
+.organizer-cta { background: linear-gradient(135deg, var(--violet-deep), var(--violet)); color: #fff; border-radius: var(--radius-lg); padding: var(--space-7); display: grid; grid-template-columns: 1.4fr 1fr; gap: var(--space-6); align-items: center; }
+.organizer-cta p { color: #e3dcff; margin-top: var(--space-3); }
+.organizer-cta__actions { display: flex; gap: var(--space-3); flex-wrap: wrap; justify-content: flex-end; }
+.organizer-cta .btn--ghost { background: transparent; color: #fff; border-color: rgba(255, 255, 255, 0.5); }
+.newsletter { display: flex; gap: var(--space-2); max-width: 460px; margin-top: var(--space-4); }
+.newsletter .input { flex: 1; }

@@ -1,0 +1,24 @@
+.auth { display: grid; grid-template-columns: 1fr 1fr; min-height: calc(100vh - 68px); }
+.auth__aside { background: var(--ink); color: #fff; padding: var(--space-8) var(--space-7); display: flex; flex-direction: column; justify-content: center; gap: var(--space-4); position: relative; overflow: hidden; }
+.auth__aside::before { content: ""; position: absolute; width: 420px; height: 420px; left: -140px; bottom: -160px; border-radius: 50%; background: radial-gradient(circle, rgba(91, 61, 245, 0.7), transparent 68%); }
+.auth__aside > * { position: relative; }
+.auth__aside h2 { font-size: var(--step-2); max-width: 16ch; }
+.auth__aside p { color: #c9cbe0; }
+.auth__main { display: grid; place-items: center; padding: var(--space-7) var(--space-5); }
+.auth-card { width: min(100%, 420px); display: grid; gap: var(--space-4); }
+.auth-card > p { color: var(--ink-soft); }
+.auth-form { display: grid; gap: var(--space-4); }
+.field-error { color: var(--danger); font-size: var(--step--1); min-height: 1.2em; }
+.input[aria-invalid="true"] { border-color: var(--danger); }
+.form-status { padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); font-size: var(--step--1); }
+.form-status[data-type="error"] { background: #fdeceb; color: var(--danger); }
+.form-status[data-type="success"] { background: #e6f5ee; color: var(--ok); }
+.choice { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); border: 0; padding: 0; margin: 0; }
+.choice legend { font-weight: 600; font-size: var(--step--1); margin-bottom: var(--space-1); padding: 0; }
+.choice label { border: 1.5px solid var(--line); border-radius: var(--radius-md); padding: var(--space-3) var(--space-4); cursor: pointer; background: #fff; font-size: var(--step--1); }
+.choice input { position: absolute; opacity: 0; }
+.choice label:has(input:checked) { border-color: var(--violet); background: var(--violet-tint); }
+.choice label:has(input:focus-visible) { outline: 3px solid var(--violet); outline-offset: 2px; }
+.auth-links { display: flex; justify-content: space-between; gap: var(--space-3); font-size: var(--step--1); flex-wrap: wrap; }
+.auth-links a { color: var(--violet); font-weight: 600; }
+@media (max-width: 860px) { .auth { grid-template-columns: 1fr; } .auth__aside { display: none; } }

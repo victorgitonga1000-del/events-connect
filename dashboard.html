@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard | Events Connect</title>
+  <meta name="description" content="Your registrations, saved events and account settings.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="https://unpkg.com/lucide@0.441.0/dist/umd/lucide.min.js" defer></script>
+  <script src="js/config.js" onerror="void 0"></script>
+  <script type="module" src="js/ui.js"></script>
+  <script type="module" src="js/dashboard.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main">
+      <a class="brand" href="index.html"><span class="brand__mark"><i data-lucide="calendar-heart" aria-hidden="true"></i></span>Events Connect</a>
+      <button class="nav__toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle menu"><i data-lucide="menu"></i></button>
+      <ul class="nav__menu" id="nav-menu">
+        <li><a href="discover.html">Discover</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li id="nav-auth"><a href="login.html">Log in</a></li>
+        <li><a class="btn btn--primary" href="create-event.html">Create event</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main"><div class="container dash">
+  <header class="dash-head"><div class="avatar" id="dash-avatar" aria-hidden="true"></div><div><h1 id="dash-title" style="font-size:var(--step-2)">Your dashboard</h1><p class="muted" id="dash-sub"></p></div></header>
+  <div class="tabs" role="tablist" aria-label="Dashboard sections">
+    <button role="tab" id="tab-upcoming" aria-controls="panel-upcoming" data-tab="upcoming">Upcoming</button>
+    <button role="tab" id="tab-registrations" aria-controls="panel-registrations" data-tab="registrations">My registrations</button>
+    <button role="tab" id="tab-saved" aria-controls="panel-saved" data-tab="saved">Saved events</button>
+    <button role="tab" id="tab-settings" aria-controls="panel-settings" data-tab="settings">Account settings</button>
+  </div>
+  <section role="tabpanel" id="panel-upcoming" aria-labelledby="tab-upcoming">
+    <div class="stats"><div class="stat"><strong id="stat-upcoming">0</strong>Upcoming events</div><div class="stat"><strong id="stat-saved">0</strong>Saved events</div><div class="stat"><strong id="stat-past">0</strong>Events attended</div></div>
+    <div id="list-upcoming">Loading…</div>
+  </section>
+  <section role="tabpanel" id="panel-registrations" aria-labelledby="tab-registrations" hidden><div id="list-registrations">Loading…</div></section>
+  <section role="tabpanel" id="panel-saved" aria-labelledby="tab-saved" hidden><div id="list-saved">Loading…</div></section>
+  <section role="tabpanel" id="panel-settings" aria-labelledby="tab-settings" hidden>
+    <div class="settings">
+      <form class="card" id="profile-form" novalidate><h2>Profile</h2>
+        <div class="field"><label for="pf-name">Full name</label><input class="input" id="pf-name" type="text" autocomplete="name" maxlength="120"><p class="field-error" id="pf-name-error"></p></div>
+        <div class="field"><label for="pf-email">Email</label><input class="input" id="pf-email" type="email" disabled></div>
+        <div class="field"><label for="avatar-file">Profile picture (JPG, PNG or WebP, up to 5 MB)</label><img id="avatar-preview" alt="Profile picture preview" hidden><input class="input" id="avatar-file" type="file" accept="image/jpeg,image/png,image/webp"><p class="field-error" id="avatar-error"></p></div>
+        <button class="btn btn--primary" type="submit">Save changes</button>
+      </form>
+      <div class="card">
+        <form id="password-form" novalidate style="display:grid;gap:var(--space-4)"><h2>Change password</h2>
+          <div class="field"><label for="pw-new">New password</label><input class="input" id="pw-new" name="password" type="password" autocomplete="new-password"></div>
+          <div class="field"><label for="pw-confirm">Confirm password</label><input class="input" id="pw-confirm" name="confirm" type="password" autocomplete="new-password"></div>
+          <p class="field-error" id="pw-error"></p><button class="btn btn--primary" type="submit">Update password</button></form>
+        <hr style="border:0;border-top:1px solid var(--line);width:100%"><div id="role-box"></div>
+      </div>
+    </div>
+  </section>
+</div></main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div><a class="brand" href="index.html" style="color:#fff"><span class="brand__mark"><i data-lucide="calendar-heart"></i></span>Events Connect</a><p style="margin-top:1rem">Connecting organizers and attendees, starting in Kenya.</p></div>
+        <div><h3>Explore</h3><ul><li><a href="discover.html">Discover events</a></li><li><a href="create-event.html">Create an event</a></li></ul></div>
+        <div><h3>Company</h3><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+        <div><h3>Account</h3><ul><li><a href="login.html">Log in</a></li><li><a href="signup.html">Sign up</a></li></ul></div>
+      </div>
+      <div class="footer__base">&copy; <span id="year">2026</span> Events Connect. All rights reserved.</div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "events-connect",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Events Connect: event discovery and management on Supabase and Cloudflare Pages.",
+  "scripts": {
+    "dev": "npx --yes serve .",
+    "dev:full": "node scripts/build.js && npx --yes wrangler pages dev dist",
+    "build": "node scripts/build.js",
+    "test": "node --test"
+  }
+}

@@ -1,0 +1,17 @@
+/* About + Contact */
+.prose { max-width: 68ch; display: grid; gap: var(--space-4); }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-5); margin-top: var(--space-5); }
+.step-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); padding: var(--space-5); display: grid; gap: var(--space-2); align-content: start; }
+.step-card svg { color: var(--violet); width: 28px; height: 28px; }
+.step-card p { color: var(--ink-soft); }
+.contact-layout { display: grid; grid-template-columns: 1fr 1.3fr; gap: var(--space-7); align-items: start; }
+.contact-form { display: grid; gap: var(--space-4); background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); padding: var(--space-5); }
+textarea.input { min-height: 160px; resize: vertical; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.field-error { color: var(--danger); font-size: var(--step--1); min-height: 1.2em; }
+.input[aria-invalid="true"] { border-color: var(--danger); }
+.form-status { padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); font-size: var(--step--1); }
+.form-status[data-type="error"] { background: #fdeceb; color: var(--danger); }
+.form-status[data-type="success"] { background: #e6f5ee; color: var(--ok); }
+@media (max-width: 860px) { .contact-layout { grid-template-columns: 1fr; gap: var(--space-5); } }
+.state .actions { display: flex; gap: var(--space-3); flex-wrap: wrap; justify-content: center; }

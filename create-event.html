@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create event | Events Connect</title>
+  <meta name="description" content="Create, edit and publish your event.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/organizer.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="https://unpkg.com/lucide@0.441.0/dist/umd/lucide.min.js" defer></script>
+  <script src="js/config.js" onerror="void 0"></script>
+  <script type="module" src="js/ui.js"></script>
+  <script type="module" src="js/create-event.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main">
+      <a class="brand" href="index.html"><span class="brand__mark"><i data-lucide="calendar-heart" aria-hidden="true"></i></span>Events Connect</a>
+      <button class="nav__toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle menu"><i data-lucide="menu"></i></button>
+      <ul class="nav__menu" id="nav-menu">
+        <li><a href="discover.html">Discover</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li id="nav-auth"><a href="login.html">Log in</a></li>
+        <li><a class="btn btn--primary" href="create-event.html">Create event</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main"><div class="container dash">
+<h1 id="page-title" style="font-size:var(--step-2);margin-bottom:var(--space-5)">Create an event</h1>
+<div id="gate" class="state" hidden><i data-lucide="megaphone" aria-hidden="true"></i><h2>Become an organizer to host events</h2><p>Your account is set up for attending events. Switch to an organizer account to create and manage events.</p><button class="btn btn--primary" type="button" id="become-organizer">Become an organizer</button></div>
+<div id="missing" class="state" hidden><i data-lucide="calendar-x" aria-hidden="true"></i><h2>Event not found</h2><p>It doesn't exist, or it isn't yours to edit.</p><a class="btn btn--primary" href="organizer-dashboard.html">Back to your events</a></div>
+<div id="form-wrap"><form id="event-form" class="form-card" novalidate>
+ <section class="form-section"><h2>Basics</h2>
+  <div class="field"><label for="title">Event title</label><input class="input" id="title" name="title" type="text" autocomplete="off" maxlength="150" required><p class="field-error" data-error-for="title"></p></div>
+  <div class="field"><label for="category">Category</label><select class="input" id="category" name="category"><option value="">Choose a category</option></select><p class="field-error" data-error-for="category"></p></div>
+  <div class="field"><label for="description">Description</label><textarea class="input" id="description" name="description" maxlength="10000"></textarea><p class="field-error" data-error-for="description"></p></div>
+ </section>
+ <section class="form-section"><h2>Date and time</h2>
+  <div class="grid-3"><div class="field"><label for="date">Date</label><input class="input" id="date" name="date" type="date" autocomplete="off" ><p class="field-error" data-error-for="date"></p></div><div class="field"><label for="start">Start time</label><input class="input" id="start" name="start" type="time" autocomplete="off" ><p class="field-error" data-error-for="start"></p></div><div class="field"><label for="end">End time</label><input class="input" id="end" name="end" type="time" autocomplete="off" ><p class="field-error" data-error-for="end"></p></div></div>
+ </section>
+ <section class="form-section"><h2>Location</h2>
+  <fieldset class="choice"><legend>Event type</legend><label><input type="radio" name="event_type" value="physical" checked>In person</label><label><input type="radio" name="event_type" value="online">Online</label></fieldset>
+  <div id="physical-fields" class="grid-2"><div class="field"><label for="venue">Venue</label><input class="input" id="venue" name="venue" type="text" autocomplete="off" maxlength="200"><p class="field-error" data-error-for="venue"></p></div><div class="field"><label for="city">City</label><input class="input" id="city" name="city" type="text" autocomplete="off" maxlength="100"><p class="field-error" data-error-for="city"></p></div></div>
+  <div id="online-fields" hidden><div class="field"><label for="online_url">Link to join</label><input class="input" id="online_url" name="online_url" type="url" autocomplete="off" placeholder="https://"><p class="field-error" data-error-for="online_url"></p></div></div>
+ </section>
+ <section class="form-section"><h2>Tickets</h2><p>Enter 0 for free admission. Paid tickets are charged in KES through Paystack (card and M-Pesa). Ticket money is collected by Events Connect, and payout to organizers is arranged separately.</p>
+  <div class="grid-2"><div class="field"><label for="price">Price</label><input class="input" id="price" name="price" type="number" autocomplete="off" min="0" step="0.01" value="0"><p class="field-error" data-error-for="price"></p></div><div class="field"><label for="currency">Currency</label><select class="input" id="currency" name="currency"><option>KES</option><option>USD</option><option>UGX</option><option>TZS</option><option>EUR</option><option>GBP</option></select><p class="field-error" data-error-for="currency"></p></div></div>
+ </section>
+ <section class="form-section"><h2>Cover image</h2><p>JPG, PNG or WebP, up to 5 MB. Required to publish.</p>
+  <img id="cover-preview" alt="Cover image preview" hidden>
+  <div class="field"><label for="cover">Choose image</label><input class="input" id="cover" name="cover" type="file" accept="image/jpeg,image/png,image/webp"><p class="field-error" data-error-for="cover"></p></div>
+ </section>
+ <section class="form-section"><h2>Contact (optional)</h2><p>Shown on the event page so attendees can reach you.</p>
+  <div class="grid-2"><div class="field"><label for="contact_email">Contact email</label><input class="input" id="contact_email" name="contact_email" type="email" autocomplete="email" ><p class="field-error" data-error-for="contact_email"></p></div><div class="field"><label for="contact_phone">Contact phone</label><input class="input" id="contact_phone" name="contact_phone" type="tel" autocomplete="tel" maxlength="30"><p class="field-error" data-error-for="contact_phone"></p></div></div>
+ </section>
+ <div class="actions"><button class="btn btn--ghost" type="button" id="btn-draft">Save draft</button><button class="btn btn--primary" type="button" id="btn-publish">Publish event</button><button class="btn btn--primary" type="button" id="btn-save" hidden>Save changes</button><a class="btn btn--ghost" href="organizer-dashboard.html">Cancel</a><span id="form-status" class="muted" role="status"></span></div>
+</form></div></div></main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div><a class="brand" href="index.html" style="color:#fff"><span class="brand__mark"><i data-lucide="calendar-heart"></i></span>Events Connect</a><p style="margin-top:1rem">Connecting organizers and attendees, starting in Kenya.</p></div>
+        <div><h3>Explore</h3><ul><li><a href="discover.html">Discover events</a></li><li><a href="create-event.html">Create an event</a></li></ul></div>
+        <div><h3>Company</h3><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+        <div><h3>Account</h3><ul><li><a href="login.html">Log in</a></li><li><a href="signup.html">Sign up</a></li></ul></div>
+      </div>
+      <div class="footer__base">&copy; <span id="year">2026</span> Events Connect. All rights reserved.</div>
+    </div>
+  </footer>
+</body>
+</html>
